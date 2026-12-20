@@ -1691,7 +1691,7 @@ def create_app() -> Flask:
                 if video_hash:
                     events, _ = find_proof_events_by_video(video_hash)
                     if proof_id:
-                        events = [e for e in events if e.get("proof_id") == proof_id]
+                        events = [e for e in events if (e.get("proof_id") or "").lower() == proof_id]
                 else:
                     events = find_proof_events_by_proof_id(proof_id)
                 
